@@ -1,27 +1,511 @@
-<!doctype html><html lang="es-CO"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encuesta de validación | Impulso Digital</title>
-<meta name="description" content="Ayúdanos a validar Impulso Digital con tu opinión sobre los recursos de marketing y la suscripción."><meta name="theme-color" content="#5824c3"><link rel="stylesheet" href="assets/css/style.css"><link rel="icon" href="assets/img/favicon.png"><script src="config.js" defer></script><script src="assets/js/app.js" defer></script></head>
-<body class="inner-page"><a class="skip" href="#contenido">Ir al formulario</a>
-<header class="site-header"><div class="container nav"><a class="brand" href="index.html"><span class="brand-symbol"><span>↗</span></span><span>Impulso <b>Digital</b></span></a><a class="btn btn-outline" href="index.html">← Volver al inicio</a></div></header>
-<main id="contenido" class="survey-layout container"><aside class="survey-aside"><span class="label">QUEREMOS ESCUCHARTE</span><h1>Ayúdanos a construir Impulso Digital.</h1><p>Después de explorar el sitio y probar el kit gratuito, responde estas preguntas. Tus respuestas guiarán el precio y los recursos de la futura suscripción.</p><div class="survey-info"><strong>10 preguntas de validación</strong><span>Tiempo estimado: 5 minutos.</span><span>Datos de contacto + opinión.</span></div><a class="text-link" href="index.html#recursos">Explorar el kit antes de responder →</a></aside>
-<div class="survey-panel"><div class="survey-heading"><h2>Encuesta de validación</h2><p>Los campos marcados son obligatorios. Responde con tus propias opiniones.</p><div class="progress-label"><span>Progreso</span><span id="progress-text">0%</span></div><progress id="survey-progress" max="100" value="0">0%</progress></div>
-<form id="survey-form" class="app-form survey-form" method="post" action="/api/submit">
-<input type="hidden" name="kind" value="survey"><input type="hidden" name="visitor_id"><input type="hidden" name="request_id"><div class="hp" aria-hidden="true"><label>Dejar en blanco <input name="website" tabindex="-1" autocomplete="off"></label></div>
-<fieldset><legend>Datos del encuestado</legend><div class="two-fields"><div><label for="nombre">Nombre(s) *</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="100" required placeholder="Nombre(s)"></div><div><label for="apellido">Apellido(s) *</label><input id="apellido" name="apellido" autocomplete="family-name" maxlength="100" required placeholder="Apellido(s)"></div></div><label for="correo">Dirección de correo electrónico *</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="160" required placeholder="tu@correo.com"></fieldset>
-<fieldset><legend>Tu opinión sobre Impulso Digital</legend>
-<div class="question"><label for="q1"><span>01</span> ¿Cuánto pagarías por esto? *</label><p class="field-help">Valor mensual en pesos colombianos. Escribe 0 si no pagarías.</p><input type="number" name="q1" id="q1" min="0" max="10000000" step="1" inputmode="numeric" placeholder="Ej. 29900" required></div>
-<div class="question"><label for="q2"><span>02</span> ¿Cómo resuelves este problema hoy? *</label><textarea name="q2" id="q2" maxlength="1000" rows="3" placeholder="Cuéntanos cómo organizas el marketing de tu negocio actualmente." required></textarea></div>
-<div class="question"><label for="q3"><span>03</span> ¿Qué es lo que MÁS te gusta? *</label><textarea name="q3" id="q3" maxlength="1000" rows="3" placeholder="Menciona el recurso o beneficio que más te interesa." required></textarea></div>
-<div class="question"><label for="q4"><span>04</span> ¿Qué cambiarías? *</label><textarea name="q4" id="q4" maxlength="1000" rows="3" placeholder="¿Qué mejorarías o agregarías?" required></textarea></div>
-<div class="question"><label for="q5"><span>05</span> ¿A qué tipo de negocio te dedicas? *</label><select id="q5" name="q5" required><option value="">Selecciona</option><option>Comercio de productos</option><option>Servicios profesionales</option><option>Alimentos y gastronomía</option><option>Belleza y bienestar</option><option>Emprendimiento digital</option><option>Aún estoy emprendiendo</option><option>Otro</option></select></div>
-<div class="question"><label for="q6"><span>06</span> ¿Cuál es tu mayor dificultad al crear contenido? *</label><select id="q6" name="q6" required><option value="">Selecciona</option><option>Falta de tiempo</option><option>No sé qué publicar</option><option>No sé diseñar</option><option>Presupuesto limitado</option><option>No sé medir resultados</option><option>Otra</option></select></div>
-<div class="question"><label for="q7"><span>07</span> ¿Con qué frecuencia publicas contenido para tu negocio? *</label><select id="q7" name="q7" required><option value="">Selecciona</option><option>Todos los días</option><option>2 a 4 veces por semana</option><option>Una vez por semana</option><option>Ocasionalmente</option><option>Nunca</option></select></div>
-<div class="question"><label for="q8"><span>08</span> ¿Qué recurso usarías con mayor frecuencia? *</label><select id="q8" name="q8" required><option value="">Selecciona</option><option>Plantillas de redes sociales</option><option>Calendario de contenido</option><option>Guías y tutoriales</option><option>Herramientas de diseño</option><option>Todos los anteriores</option></select></div>
-<div class="question"><label for="q9"><span>09</span> ¿Qué tan probable es que contrates el plan de <span data-price>$29.900</span> COP al mes? *</label><select name="q9" id="q9" required><option value="">Selecciona</option><option value="5">5 – Muy probable</option><option value="4">4 – Probable</option><option value="3">3 – Indeciso(a)</option><option value="2">2 – Poco probable</option><option value="1">1 – Nada probable</option></select></div>
-<div class="question"><label for="q10"><span>10</span> ¿Cómo preferirías recibir y acceder a los recursos? *</label><select id="q10" name="q10" required><option value="">Selecciona</option><option>Biblioteca web</option><option>Correo electrónico</option><option>WhatsApp (enlace de descarga)</option><option>Ambos: biblioteca web y correo</option><option>Otro</option></select></div>
-</fieldset>
-<label class="check-label"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto participar voluntariamente y que mis datos y respuestas se utilicen para la validación del proyecto, según el <a href="privacidad.html">aviso de privacidad</a>. *</span></label>
-<button class="btn btn-primary full" type="submit">Enviar mis respuestas <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
-</form></div></main>
-<footer class="site-footer"><div class="container footer-inner"><p>Impulso Digital · Validación del negocio</p><a href="privacidad.html">Aviso de privacidad</a></div></footer>
-</body></html>
+
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Encuesta de validación | Impulso Digital</title>
+
+    <meta name="description" content="Ayúdanos a validar Impulso Digital con tu opinión sobre los recursos de marketing y la suscripción.">
+    <meta name="theme-color" content="#5824c3">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/favicon.png">
+
+    <!-- Configuración actualizada -->
+    <script src="config.js?v=20261223-4"></script>
+
+    <!-- Conexión de respaldo para GitHub Pages -->
+    <script>
+        window.IMPULSO_CONFIG = window.IMPULSO_CONFIG || {};
+
+        if (location.hostname === "impulsodigital888.github.io") {
+
+            const url = String(
+                window.IMPULSO_CONFIG.backendUrl || ""
+            ).trim();
+
+            const formatoValido =
+                /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+
+            window.IMPULSO_CONFIG.backendUrl =
+                formatoValido.test(url)
+                ? url
+                : "https://script.google.com/macros/s/AKfycbzw6Kc9JzbdOQ3Q8DQg1Fxi3lvcZBWKwsZDheWLnAWqsoe9u5eUdBcFtuVau1JVlSRZQw/exec";
+        }
+
+        window.IMPULSO_CONFIG.precioMensual =
+            window.IMPULSO_CONFIG.precioMensual || 29900;
+    </script>
+
+    <script src="assets/js/app.js?v=20261223-4" defer></script>
+
+</head>
+
+<body class="inner-page">
+
+    <a class="skip" href="#contenido">
+        Ir al formulario
+    </a>
+
+    <!-- ENCABEZADO -->
+
+    <header class="site-header">
+
+        <div class="container nav">
+
+            <a class="brand" href="index.html">
+
+                <span class="brand-symbol">
+                    <span>↗</span>
+                </span>
+
+                <span>
+                    Impulso <b>Digital</b>
+                </span>
+
+            </a>
+
+            <a class="btn btn-outline" href="index.html">
+                ← Volver al inicio
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main id="contenido" class="survey-layout container">
+
+        <aside class="survey-aside">
+
+            <span class="label">
+                QUEREMOS ESCUCHARTE
+            </span>
+
+            <h1>
+                Ayúdanos a construir Impulso Digital.
+            </h1>
+
+            <p>
+                Después de explorar el sitio y probar el kit gratuito,
+                responde estas preguntas. Tus respuestas guiarán
+                el precio y los recursos de la futura suscripción.
+            </p>
+
+            <div class="survey-info">
+
+                <strong>10 preguntas de validación</strong>
+
+                <span>Tiempo estimado: 5 minutos.</span>
+
+                <span>Datos de contacto + opinión.</span>
+
+            </div>
+
+            <a class="text-link" href="index.html#recursos">
+                Explorar el kit antes de responder →
+            </a>
+
+        </aside>
+
+        <div class="survey-panel">
+
+            <div class="survey-heading">
+
+                <h2>Encuesta de validación</h2>
+
+                <p>
+                    Los campos marcados son obligatorios.
+                    Responde con tus propias opiniones.
+                </p>
+
+                <div class="progress-label">
+                    <span>Progreso</span>
+                    <span id="progress-text">0%</span>
+                </div>
+
+                <progress
+                    id="survey-progress"
+                    max="100"
+                    value="0">
+                    0%
+                </progress>
+
+            </div>
+
+            <!-- FORMULARIO -->
+
+            <form
+                id="survey-form"
+                class="app-form survey-form"
+                method="post"
+                action="https://script.google.com/macros/s/AKfycbzw6Kc9JzbdOQ3Q8DQg1Fxi3lvcZBWKwsZDheWLnAWqsoe9u5eUdBcFtuVau1JVlSRZQw/exec">
+
+                <input type="hidden" name="kind" value="survey">
+
+                <input type="hidden" name="visitor_id">
+
+                <input type="hidden" name="request_id">
+
+                <div class="hp" aria-hidden="true">
+
+                    <label>
+                        Dejar en blanco
+
+                        <input
+                            name="website"
+                            tabindex="-1"
+                            autocomplete="off">
+
+                    </label>
+
+                </div>
+
+                <!-- DATOS DEL ENCUESTADO -->
+
+                <fieldset>
+
+                    <legend>Datos del encuestado</legend>
+
+                    <div class="two-fields">
+
+                        <div>
+
+                            <label for="nombre">Nombre(s) *</label>
+
+                            <input
+                                id="nombre"
+                                name="nombre"
+                                autocomplete="given-name"
+                                maxlength="100"
+                                placeholder="Nombre(s)"
+                                required>
+
+                        </div>
+
+                        <div>
+
+                            <label for="apellido">Apellido(s) *</label>
+
+                            <input
+                                id="apellido"
+                                name="apellido"
+                                autocomplete="family-name"
+                                maxlength="100"
+                                placeholder="Apellido(s)"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <label for="correo">
+                        Dirección de correo electrónico *
+                    </label>
+
+                    <input
+                        id="correo"
+                        name="correo"
+                        type="email"
+                        autocomplete="email"
+                        maxlength="160"
+                        placeholder="tu@correo.com"
+                        required>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Tu opinión sobre Impulso Digital</legend>
+
+                    <!-- PREGUNTA 1 -->
+
+                    <div class="question">
+
+                        <label for="q1">
+                            <span>01</span>
+                            ¿Cuánto pagarías por esto? *
+                        </label>
+
+                        <p class="field-help">
+                            Valor mensual en pesos colombianos.
+                            Escribe 0 si no pagarías.
+                        </p>
+
+                        <input
+                            type="number"
+                            name="q1"
+                            id="q1"
+                            min="0"
+                            max="10000000"
+                            step="1"
+                            inputmode="numeric"
+                            placeholder="Ej. 29900"
+                            required>
+
+                    </div>
+
+                    <!-- PREGUNTA 2 -->
+
+                    <div class="question">
+
+                        <label for="q2">
+                            <span>02</span>
+                            ¿Cómo resuelves este problema hoy? *
+                        </label>
+
+                        <textarea
+                            name="q2"
+                            id="q2"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="Cuéntanos cómo organizas el marketing de tu negocio actualmente."
+                            required></textarea>
+
+                    </div>
+
+                    <!-- PREGUNTA 3 -->
+
+                    <div class="question">
+
+                        <label for="q3">
+                            <span>03</span>
+                            ¿Qué es lo que MÁS te gusta? *
+                        </label>
+
+                        <textarea
+                            name="q3"
+                            id="q3"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="Menciona el recurso o beneficio que más te interesa."
+                            required></textarea>
+
+                    </div>
+
+                    <!-- PREGUNTA 4 -->
+
+                    <div class="question">
+
+                        <label for="q4">
+                            <span>04</span>
+                            ¿Qué cambiarías? *
+                        </label>
+
+                        <textarea
+                            name="q4"
+                            id="q4"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="¿Qué mejorarías o agregarías?"
+                            required></textarea>
+
+                    </div>
+
+                    <!-- PREGUNTA 5 -->
+
+                    <div class="question">
+
+                        <label for="q5">
+                            <span>05</span>
+                            ¿A qué tipo de negocio te dedicas? *
+                        </label>
+
+                        <select id="q5" name="q5" required>
+
+                            <option value="">Selecciona</option>
+
+                            <option>Comercio de productos</option>
+                            <option>Servicios profesionales</option>
+                            <option>Alimentos y gastronomía</option>
+                            <option>Belleza y bienestar</option>
+                            <option>Emprendimiento digital</option>
+                            <option>Aún estoy emprendiendo</option>
+                            <option>Otro</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PREGUNTA 6 -->
+
+                    <div class="question">
+
+                        <label for="q6">
+                            <span>06</span>
+                            ¿Cuál es tu mayor dificultad al crear contenido? *
+                        </label>
+
+                        <select id="q6" name="q6" required>
+
+                            <option value="">Selecciona</option>
+
+                            <option>Falta de tiempo</option>
+                            <option>No sé qué publicar</option>
+                            <option>No sé diseñar</option>
+                            <option>Presupuesto limitado</option>
+                            <option>No sé medir resultados</option>
+                            <option>Otra</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PREGUNTA 7 -->
+
+                    <div class="question">
+
+                        <label for="q7">
+                            <span>07</span>
+                            ¿Con qué frecuencia publicas contenido para tu negocio? *
+                        </label>
+
+                        <select id="q7" name="q7" required>
+
+                            <option value="">Selecciona</option>
+
+                            <option>Todos los días</option>
+                            <option>2 a 4 veces por semana</option>
+                            <option>Una vez por semana</option>
+                            <option>Ocasionalmente</option>
+                            <option>Nunca</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PREGUNTA 8 -->
+
+                    <div class="question">
+
+                        <label for="q8">
+                            <span>08</span>
+                            ¿Qué recurso usarías con mayor frecuencia? *
+                        </label>
+
+                        <select id="q8" name="q8" required>
+
+                            <option value="">Selecciona</option>
+
+                            <option>Plantillas de redes sociales</option>
+                            <option>Calendario de contenido</option>
+                            <option>Guías y tutoriales</option>
+                            <option>Herramientas de diseño</option>
+                            <option>Todos los anteriores</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PREGUNTA 9 -->
+
+                    <div class="question">
+
+                        <label for="q9">
+                            <span>09</span>
+                            ¿Qué tan probable es que contrates el plan de
+                            <span data-price>$29.900</span> COP al mes? *
+                        </label>
+
+                        <select id="q9" name="q9" required>
+
+                            <option value="">Selecciona</option>
+
+                            <option value="5">5 – Muy probable</option>
+                            <option value="4">4 – Probable</option>
+                            <option value="3">3 – Indeciso(a)</option>
+                            <option value="2">2 – Poco probable</option>
+                            <option value="1">1 – Nada probable</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PREGUNTA 10 -->
+
+                    <div class="question">
+
+                        <label for="q10">
+                            <span>10</span>
+                            ¿Cómo preferirías recibir y acceder a los recursos? *
+                        </label>
+
+                        <select id="q10" name="q10" required>
+
+                            <option value="">Selecciona</option>
+
+                            <option>Biblioteca web</option>
+                            <option>Correo electrónico</option>
+                            <option>WhatsApp (enlace de descarga)</option>
+                            <option>Ambos: biblioteca web y correo</option>
+                            <option>Otro</option>
+
+                        </select>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- CONSENTIMIENTO -->
+
+                <label class="check-label">
+
+                    <input
+                        type="checkbox"
+                        name="consentimiento"
+                        value="si"
+                        required>
+
+                    <span>
+                        Acepto participar voluntariamente y que mis datos
+                        y respuestas se utilicen para la validación del
+                        proyecto, según el
+                        <a href="privacidad.html">aviso de privacidad</a>. *
+                    </span>
+
+                </label>
+
+                <!-- BOTÓN DE ENVÍO -->
+
+                <button class="btn btn-primary full" type="submit">
+
+                    Enviar mis respuestas
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+                <p
+                    class="form-status"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <p>Impulso Digital · Validación del negocio</p>
+
+            <a href="privacidad.html">
+                Aviso de privacidad
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
