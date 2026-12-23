@@ -1,11 +1,9 @@
-/**
- * Configuración pública, sin contraseñas.
- * Deja backendUrl vacío para usar el servidor local (npm start).
- * Para GitHub Pages, coloca el URL /exec de tu Apps Script publicado.
- */
 window.IMPULSO_CONFIG = {
-  backendUrl: "",
+  backendUrl: "https://script.google.com/macros/s/AKfycbzw6Kc9JzbdOQ3Q8DQg1Fxi3lvcZBWKwsZDheWLnAWqsoe9u5eUdBcFtuVau1JVlSRZQw/exec",
+
   precioMensual: 29900,
+
   correoContacto: "",
-  testimonios: [] // Añade únicamente testimonios reales con autorización: {nombre:"...", texto:"..."}.
+
+  testimonios: []
 };
