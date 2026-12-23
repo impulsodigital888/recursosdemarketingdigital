@@ -4,8 +4,8 @@
  * La hoja debe permanecer privada. No se devuelven respuestas por HTTP.
  */
 const SETTINGS = {
-  SPREADSHEET_ID: 'PEGA_AQUI_EL_ID_DE_TU_HOJA',
-  PUBLIC_SITE_URL: 'https://TU-USUARIO.github.io/impulso-digital/'
+  SPREADSHEET_ID: '19NpxUwj-IO5cmsloaHJseffGOh59DoUpLX8Vd0XhtZc',
+  PUBLIC_SITE_URL: 'https://impulsodigital888.github.io/recursosdemarketingdigital/'
 };
 const Q = [
  '¿Cuánto pagarías por esto? (COP/mes)','¿Cómo resuelves este problema hoy?','¿Qué es lo que MÁS te gusta?','¿Qué cambiarías?',
