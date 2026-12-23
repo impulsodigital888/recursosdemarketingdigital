@@ -4,7 +4,7 @@
  * La hoja debe permanecer privada. No se devuelven respuestas por HTTP.
  */
 const SETTINGS = {
-  SPREADSHEET_ID: '19NpxUwj-IO5cmsloaHJseffGOh59DoUpLX8Vd0XhtZc',
+  SPREADSHEET_ID: '19Nc',
   PUBLIC_SITE_URL: 'https://impulsodigital888.github.io/recursosdemarketingdigital/'
 };
 const Q = [
